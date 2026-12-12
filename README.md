@@ -53,22 +53,33 @@ To interface a **16×2 LCD display with Arduino using an I2C module** and displa
 7. The readings are periodically updated.
 
 ## Arduino Program
-#include <LiquidCrystal.h>
+```C++
 
-// LCD pins: RS, EN, D4, D5, D6, D7
-LiquidCrystal lcd(7, 6, 5, 4, 3, 2);
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
 
-void setup() {
-  lcd.begin(16, 2);
+// LCD I2C address and dimensions
+LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-  lcd.setCursor(0, 0);
-  lcd.print("EMBEDDED");
+void setup()
+{
+  lcd.init();
+  lcd.backlight();
+
+  // Display name on first row
+  lcd.setCursor(1, 0);
+  lcd.print("KAMALESHWARAN");
+
+  // Display message on second row
+  lcd.setCursor(2, 1);
+  lcd.print("ECE STUDENT");
 }
 
-void loop() {
-  
+void loop()
+{
+  // Nothing required
 }
-
+```
 ## Observation
 
 ##
